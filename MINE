@@ -1,0 +1,24 @@
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.ReplicaSet
+firesignal(Event.OnClientEvent, 
+    2103,
+    {
+        "Money"
+    },
+    0
+)
+
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.ReplicaSet
+for _, Connection in getconnections(Event.OnClientEvent) do
+	local old; old = hookfunction(Connection.Function, function(...)
+		print(`Intercepted (Connection) {Event.Name}.OnClientEvent`, ...)
+		return old(...)
+	end)
+end
+
+local Event = game:GetService("ReplicatedStorage").RemoteEvents.ReplicaSet
+for _, Connection in getconnections(Event.OnClientEvent) do
+	local old; old = hookfunction(Connection.Function, function(...)
+		print(`Intercepted (Connection) {Event.Name}.OnClientEvent`, ...)
+		return old(...)
+	end)
+end
